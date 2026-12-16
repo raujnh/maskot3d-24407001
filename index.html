@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maskot 3D</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <style>
+    body { margin: 0; font-family: sans-serif; text-align: center; background: #f4f4f4; }
+    model-viewer { position: relative; width: 100%; height: 75vh; }
+    .tombol-ar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      padding: 12px 22px; border: 0; border-radius: 24px; background: #0284c7; color: #fff; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Maskot Dimsum Delidish</h1>
+  <model-viewer src="maskot-3d.glb" alt="Maskot 3D Dimsum Delidish"
+    ar ar-modes="webxr scene-viewer quick-look"
+    camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1">
+    <button slot="ar-button" class="tombol-ar">Lihat di ruanganmu</button>
+  </model-viewer>
+  <p>Dibuat dengan AI: Hunyuan 3D.</p>
+</body>
+</html>
