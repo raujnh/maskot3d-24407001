@@ -3,22 +3,443 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maskot 3D</title>
+  <title>Maskot 3D — Dimsum Delidish</title>
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; font-family: sans-serif; text-align: center; background: #f4f4f4; }
-    model-viewer { position: relative; width: 100%; height: 75vh; }
-    .tombol-ar { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      padding: 12px 22px; border: 0; border-radius: 24px; background: #0284c7; color: #fff; font-size: 16px; }
+    :root {
+      --bg: #fff7f5;
+      --card: #ffffff;
+      --text: #2b1d22;
+      --muted: #7a626b;
+      --pink: #d6336c;
+      --pink-soft: #ffe8f0;
+      --border: #f3dce4;
+      --shadow: 0 10px 30px rgba(180, 62, 102, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #fff5f8 0%, #fffaf6 55%, #fef2ee 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 10px 0 4px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stage-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: radial-gradient(circle at 50% 35%, #fff9f5 0%, #f9e6ec 100%);
+      transition: background 0.35s ease;
+    }
+
+    .stage-card.theme-warm {
+      background: radial-gradient(circle at 50% 35%, #fff9ef 0%, #f6dfcb 100%);
+    }
+
+    .stage-card.theme-pink {
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #fbdce8 100%);
+    }
+
+    .stage-card.theme-dark {
+      background: radial-gradient(circle at 50% 35%, #3a2933 0%, #1d141a 100%);
+    }
+
+    .stage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 12px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hint-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 51, 108, 0.12);
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid rgba(214, 51, 108, 0.15);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .mini-btn:active { transform: scale(0.96); }
+
+    model-viewer {
+      width: 100%;
+      height: 54vh;
+      min-height: 340px;
+      max-height: 460px;
+      --poster-color: transparent;
+    }
+
+    .tombol-ar {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e64980 0%, #c2255c 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(194, 37, 92, 0.35);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pink);
+      margin: 0 0 10px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .chip.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .view-desc {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .view-desc strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .theme-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .theme-btn.active {
+      border-color: var(--pink);
+      background: var(--pink-soft);
+      color: var(--pink);
+    }
+
+    .swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .info-item {
+      background: #fff8fa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .info-item span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .info-item strong {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <h1>Maskot Dimsum Delidish</h1>
-  <model-viewer src="maskot-3d.glb" alt="Maskot 3D Dimsum Delidish"
-    ar ar-modes="webxr scene-viewer quick-look"
-    camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1">
-    <button slot="ar-button" class="tombol-ar">Lihat di ruanganmu</button>
-  </model-viewer>
-  <p>Dibuat dengan AI: Hunyuan 3D.</p>
+  <main class="container">
+    <header>
+      <div class="badge">Maskot 3D &amp; AR &bull; @dimsumdelidish</div>
+      <h1>Maskot Dimsum Delidish</h1>
+      <p class="subtitle">Putar 360&deg; atau hadirkan langsung di mejamu lewat kamera HP</p>
+    </header>
+
+    <section class="stage-card theme-pink" id="stageCard">
+      <div class="stage-topbar">
+        <span class="hint-pill">Geser putar &bull; Cubit zoom</span>
+        <div class="stage-actions">
+          <button class="mini-btn" id="toggleRotate" type="button">Jeda</button>
+          <button class="mini-btn" id="resetView" type="button">Reset</button>
+        </div>
+      </div>
+
+      <model-viewer
+        id="viewer"
+        src="maskot-3d.glb"
+        alt="Maskot 3D Dimsum Delidish"
+        ar
+        ar-modes="webxr scene-viewer quick-look"
+        camera-controls
+        touch-action="pan-y"
+        auto-rotate
+        rotation-per-second="20deg"
+        interpolation-decay="120"
+        shadow-intensity="1"
+        exposure="1.05">
+        <button slot="ar-button" class="tombol-ar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2L3 7l9 5 9-5-9-5z"></path>
+            <path d="M3 17l9 5 9-5"></path>
+            <path d="M3 12l9 5 9-5"></path>
+          </svg>
+          Lihat di ruanganmu
+        </button>
+      </model-viewer>
+    </section>
+
+    <section class="card">
+      <p class="section-label">Sudut Pandang</p>
+      <div class="chip-group" id="viewButtons">
+        <button class="chip active" type="button" data-orbit="0deg 78deg 105%" data-title="Tampak Depan Utuh" data-desc="Bentuk lengkap karakter maskot Dimsum Delidish dari kepala hingga kaki.">Utuh</button>
+        <button class="chip" type="button" data-orbit="0deg 72deg 65%" data-title="Ekspresi Wajah" data-desc="Detail ekspresi ceria, kacamata bening, dan hiasan bintang kecil di kepala.">Wajah</button>
+        <button class="chip" type="button" data-orbit="0deg 88deg 75%" data-title="Celemek &amp; Logo" data-desc="Celemek khas bertuliskan Delidish sebagai identitas UMKM.">Celemek</button>
+        <button class="chip" type="button" data-orbit="75deg 80deg 105%" data-title="Tampak Samping" data-desc="Siluet 3D karakter dari sisi samping hasil rekonstruksi AI.">Samping</button>
+        <button class="chip" type="button" data-orbit="180deg 78deg 105%" data-title="Tampak Belakang" data-desc="Bagian punggung maskot yang direkonstruksi secara otomatis dalam 3D.">Belakang</button>
+      </div>
+      <div class="view-desc">
+        <strong id="viewTitle">Tampak Depan Utuh</strong>
+        <span id="viewText">Bentuk lengkap karakter maskot Dimsum Delidish dari kepala hingga kaki.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="section-label">Suasana Latar &amp; Cahaya</p>
+      <div class="theme-grid" id="themeButtons">
+        <button class="theme-btn active" type="button" data-theme="theme-pink" data-exposure="1.05" data-shadow="1">
+          <span class="swatch" style="background: linear-gradient(135deg, #fff, #f7b8cf);"></span>
+          Studio Pink
+        </button>
+        <button class="theme-btn" type="button" data-theme="theme-warm" data-exposure="1.15" data-shadow="0.85">
+          <span class="swatch" style="background: linear-gradient(135deg, #fff6e5, #ecc59f);"></span>
+          Kukusan Hangat
+        </button>
+        <button class="theme-btn" type="button" data-theme="theme-dark" data-exposure="0.95" data-shadow="1.2">
+          <span class="swatch" style="background: linear-gradient(135deg, #4b3542, #1b1218);"></span>
+          Gelap Elegan
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="section-label">Profil Maskot</p>
+      <div class="info-grid">
+        <div class="info-item">
+          <span>Nama UMKM</span>
+          <strong>Dimsum Delidish</strong>
+        </div>
+        <div class="info-item">
+          <span>Media Sosial</span>
+          <strong>@dimsumdelidish</strong>
+        </div>
+        <div class="info-item">
+          <span>Karakter</span>
+          <strong>Maskot Dimsum</strong>
+        </div>
+        <div class="info-item">
+          <span>Format Web</span>
+          <strong>GLB 3D + AR</strong>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Dibuat dengan AI: Hunyuan 3D.</div>
+      <div>Buka di Chrome (Android) atau Safari (iPhone) untuk mode AR.</div>
+    </footer>
+  </main>
+
+  <script>
+    const viewer = document.getElementById('viewer');
+    const stageCard = document.getElementById('stageCard');
+    const toggleBtn = document.getElementById('toggleRotate');
+    const resetBtn = document.getElementById('resetView');
+    const viewButtons = document.querySelectorAll('#viewButtons .chip');
+    const themeButtons = document.querySelectorAll('#themeButtons .theme-btn');
+    const viewTitle = document.getElementById('viewTitle');
+    const viewText = document.getElementById('viewText');
+
+    let isRotating = true;
+
+    toggleBtn.addEventListener('click', () => {
+      isRotating = !isRotating;
+      if (isRotating) {
+        viewer.setAttribute('auto-rotate', '');
+        toggleBtn.textContent = 'Jeda';
+      } else {
+        viewer.removeAttribute('auto-rotate');
+        toggleBtn.textContent = 'Putar';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      viewer.cameraOrbit = '0deg 78deg 105%';
+      viewer.fieldOfView = 'auto';
+      viewButtons.forEach((b, i) => b.classList.toggle('active', i === 0));
+      viewTitle.textContent = viewButtons[0].dataset.title;
+      viewText.textContent = viewButtons[0].dataset.desc;
+    });
+
+    viewButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        viewButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        viewer.cameraOrbit = btn.dataset.orbit;
+        viewTitle.textContent = btn.dataset.title;
+        viewText.textContent = btn.dataset.desc;
+      });
+    });
+
+    themeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        themeButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        stageCard.className = 'stage-card ' + btn.dataset.theme;
+        viewer.exposure = parseFloat(btn.dataset.exposure);
+        viewer.shadowIntensity = parseFloat(btn.dataset.shadow);
+      });
+    });
+  </script>
 </body>
 </html>
